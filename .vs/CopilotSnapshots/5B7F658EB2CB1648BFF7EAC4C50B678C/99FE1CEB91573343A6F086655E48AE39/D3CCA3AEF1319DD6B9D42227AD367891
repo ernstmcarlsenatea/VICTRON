@@ -1,0 +1,151 @@
+﻿import asyncio
+import logging
+import threading
+from bleak import BleakClient
+
+# UUIDs for JBD BMS
+READ_UUID = "0000ff01-0000-1000-8000-00805f9b34fb"
+WRITE_UUID = "0000ff02-0000-1000-8000-00805f9b34fb"
+BASIC_INFO_CMD = [0xDD, 0xA5, 0x03, 0x00, 0xFF, 0xFD, 0x77]
+CELL_INFO_CMD = [0xDD, 0xA5, 0x04, 0x00, 0xFF, 0xFC, 0x77]
+
+# Global cache to store data per MAC address
+DATA_CACHE = {}
+
+async def read_bms_data(mac_address):
+    """
+    Connects to the BMS and reads basic and cell info.
+    """
+    def local_notification_handler(sender, data):
+        """
+        Inner handler to capture mac_address and store data in cache.
+        """
+        if mac_address not in DATA_CACHE:
+            DATA_CACHE[mac_address] = {}
+        
+        if len(data) < 4:
+            return
+
+        # JBD Protocol: [0xDD, Command, Status, Length, ...]
+        cmd = data[1]
+        if cmd == 0x03 and len(data) >= 30:
+            DATA_CACHE[mac_address]['basic_info'] = data
+        elif cmd == 0x04:
+            # Cell info might be fragmented, but usually fits in one packet for 4-16 cells
+            DATA_CACHE[mac_address]['cell_info'] = data
+
+    try:
+        async with BleakClient(mac_address) as client:
+            if not client.is_connected:
+                logging.error(f"Failed to connect to {mac_address}")
+                return None
+
+            # Subscribe to notifications
+            await client.start_notify(READ_UUID, local_notification_handler)
+
+            # Request basic info
+            await client.write_gatt_char(WRITE_UUID, bytearray(BASIC_INFO_CMD))
+            await asyncio.sleep(1)  # Wait for notification
+
+            # Request cell info
+            await client.write_gatt_char(WRITE_UUID, bytearray(CELL_INFO_CMD))
+            await asyncio.sleep(1) # Wait for notification
+            
+            await client.stop_notify(READ_UUID)
+
+            return parse_bms_data(mac_address)
+
+    except Exception as e:
+        logging.error(f"Error reading BMS data from {mac_address}: {e}")
+        return None
+
+def parse_bms_data(mac_address):
+    """
+    Parses the raw data from the BMS using correct JBD protocol offsets.
+    """
+    raw_data = DATA_CACHE.get(mac_address, {})
+    basic_info = raw_data.get('basic_info')
+    cell_info = raw_data.get('cell_info')
+
+    if not basic_info:
+        return None
+
+    # JBD Protocol Offsets (starting from 0xDD)
+    # 0: 0xDD, 1: 0x03, 2: Status, 3: Length
+    # 4-5: Voltage (10mV), 6-7: Current (10mA), 8-9: Remaining Capacity (10mAh)
+    # 10-11: Nominal Capacity (10mAh), 23: RSOC (%)
+    
+    data = {}
+    data['voltage'] = int.from_bytes(basic_info[4:6], 'big') / 100.0
+    data['current'] = int.from_bytes(basic_info[6:8], 'big', signed=True) / 100.0
+    data['capacity'] = int.from_bytes(basic_info[8:10], 'big') / 100.0
+    data['installed_capacity'] = int.from_bytes(basic_info[10:12], 'big') / 100.0
+    data['soc'] = basic_info[23]
+    
+    # Temperature 1 starts at index 27
+    if len(basic_info) >= 29:
+        data['temperature'] = (int.from_bytes(basic_info[27:29], 'big') - 2731) / 10.0
+    else:
+        data['temperature'] = 20.0
+    
+    # Dummy values for other fields for now
+    data['time_to_go'] = 3600 # Placeholder
+    data['max_charge_current'] = 50.0
+    data['max_discharge_current'] = 100.0
+    data['max_charge_voltage'] = 14.2
+    data['allow_to_charge'] = 1
+    data['allow_to_discharge'] = 1
+
+    if cell_info and len(cell_info) > 4:
+        # Cell info header: [0xDD, 0x04, Status, Length, ...]
+        # Length is at index 3. Data starts at 4.
+        num_cells = cell_info[3] // 2
+        voltages = []
+        for i in range(num_cells):
+            start = 4 + (i * 2)
+            if start + 2 <= len(cell_info):
+                voltage = int.from_bytes(cell_info[start : start + 2], 'big') / 1000.0
+                voltages.append(voltage)
+        if voltages:
+            data['min_cell_voltage'] = min(voltages)
+            data['max_cell_voltage'] = max(voltages)
+        else:
+            data['min_cell_voltage'] = 0
+            data['max_cell_voltage'] = 0
+    else:
+        # Fallback to sensible defaults or keep previous
+        data['min_cell_voltage'] = data.get('min_cell_voltage', 0)
+        data['max_cell_voltage'] = data.get('max_cell_voltage', 0)
+
+    return data
+
+PARSED_DATA_CACHE = {}
+MAC_ADDRESSES = []
+
+async def _ble_polling_loop():
+    while True:
+        for mac in MAC_ADDRESSES:
+            data = await read_bms_data(mac)
+            if data:
+                PARSED_DATA_CACHE[mac] = data
+            # Crucially wait between each MAC address connection to give BlueZ time to reset its state
+            await asyncio.sleep(3)
+
+def start_background_loop(mac_list):
+    global MAC_ADDRESSES
+    MAC_ADDRESSES = mac_list
+    
+    def run_loop():
+        logging.info("Starting background BLE polling thread...")
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        loop.run_until_complete(_ble_polling_loop())
+
+    t = threading.Thread(target=run_loop, daemon=True)
+    t.start()
+
+def get_latest_data(mac_address):
+    """
+    Instantly retrieves the pre-parsed data from the background cache.
+    """
+    return PARSED_DATA_CACHE.get(mac_address)

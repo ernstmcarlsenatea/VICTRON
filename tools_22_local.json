@@ -1,0 +1,6 @@
+{
+  "toolCallId": "call_MHxnRGZvM3FHaDVucllGMWxOcWU",
+  "name": "replace_string_in_file",
+  "arguments": "{\"filePath\":\"c:\\\\GIT\\\\VICTRON\\\\skanbatt-ble-driver\\\\install.sh\",\"newString\":\"# 5. Make service persistent\\necho \\\"[5/5] Making service persistent across reboots...\\\"\\n# Create a script that will be run on boot to re-link the service\\ncat \\u003c\\u003c'EOF' \\u003e /data/rc.local\\n#!/bin/sh\\n# Wait for the driver files to be available before linking the service\\nwhile [ ! -f /data/etc/skanbatt_ble/main.py ]; do\\n  sleep 1\\ndone\\n# Re-link the Skanbatt BLE driver service on boot\\nln -s /opt/victronenergy/service/dbus-skanbatt-ble /service/dbus-skanbatt-ble\\nEOF\\nchmod +x /data/rc.local\",\"oldString\":\"# 5. Make service persistent\\necho \\\"[5/5] Making service persistent across reboots...\\\"\\n# Create a script that will be run on boot to re-link the service\\ncat \\u003c\\u003c'EOF' \\u003e /data/rc.local\\n#!/bin/sh\\n# Re-link the Skanbatt BLE driver service on boot\\nln -s /opt/victronenergy/service/dbus-skanbatt-ble /service/dbus-skanbatt-ble\\nEOF\\nchmod +x /data/rc.local\"}",
+  "type": "function"
+}

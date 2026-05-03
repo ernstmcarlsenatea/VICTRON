@@ -1,0 +1,5 @@
+
+timestamp           Msg
+---------           ---
+01.05.2026 19:05:31 Based on the information from the Victron D-Bus API documen…
+
