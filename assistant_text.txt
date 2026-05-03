@@ -1,0 +1,15 @@
+I've reviewed the driver and the documentation you provided. The issue is that the current `skanbatt-ble-driver` is using mock data and isn't actually communicating with your battery over Bluetooth. The `ble_handler.py` file uses placeholder data instead of real-time battery information.
+
+To fix this, I need to implement the actual Bluetooth LE communication to read the data from your Skanbatt BMS. The documentation you provided for the D-Bus API will be very helpful for correctly publishing the battery data to the Victron system once it's retrieved.
+
+I will now proceed with modifying the driver to correctly connect and read data from your battery. I will start by updating `ble_handler.py` to use a proper BLE library and then integrate it with the existing D-Bus service in `main.py`.
+
+I will start by modifying `ble_handler.py`. 
+Based on the information from the Victron D-Bus API documentation and the current state of your driver, I've identified that the `ble_handler.py` was using mock data instead of connecting to the BLE device.
+
+I have updated `ble_handler.py` to use the `bleak` library for actual BLE communication to fetch data from the Skanbatt BMS. This should resolve the issue with the driver not working. The changes I've made will now attempt to connect to the MAC address specified in your `config.ini`, read the BMS data, and publish it to the D-Bus.
+
+I've also added the `bleak` library to a new `requirements.txt` file. Please make sure to install it by running:
+```bash
+pip install -r requirements.txt
+```

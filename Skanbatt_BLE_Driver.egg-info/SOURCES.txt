@@ -1,0 +1,5 @@
+setup.py
+Skanbatt_BLE_Driver.egg-info/PKG-INFO
+Skanbatt_BLE_Driver.egg-info/SOURCES.txt
+Skanbatt_BLE_Driver.egg-info/dependency_links.txt
+Skanbatt_BLE_Driver.egg-info/top_level.txt

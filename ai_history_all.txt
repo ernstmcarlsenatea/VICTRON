@@ -1,0 +1,221 @@
+
+Time                Msg
+----                ---                                                         
+02.05.2026 00:00:01                                                             
+02.05.2026 00:00:06                                                             
+02.05.2026 00:00:14 The service is looking for `/data/etc/skanbatt_ble/main.py`…
+02.05.2026 00:00:19 Based on the structure of your files and the error message,…
+02.05.2026 00:11:08                                                             
+02.05.2026 00:11:13                                                             
+02.05.2026 00:11:19                                                             
+02.05.2026 00:11:26 The issue usually happens when `$SCRIPT_DIR` resolves incor…
+02.05.2026 00:11:32 The "No such file or directory" error is likely happening b…
+02.05.2026 00:11:38 It seems the files are genuinely missing from the target di…
+02.05.2026 00:15:09 I completely understand the frustration. When the file is d…
+02.05.2026 00:18:38 I'm sorry this is fighting us so hard. If the system is exp…
+02.05.2026 00:20:29 Ah! If it outputs **`Terminated`** when you run it manually…
+02.05.2026 00:21:54                                                             
+02.05.2026 00:21:59                                                             
+02.05.2026 00:22:02                                                             
+02.05.2026 00:22:07                                                             
+02.05.2026 00:22:15 Based on the code in `main.py` and `config.ini`, here is ex…
+02.05.2026 00:22:24                                                             
+02.05.2026 00:22:30                                                             
+02.05.2026 00:22:33                                                             
+02.05.2026 00:22:36                                                             
+02.05.2026 00:22:42 The process forking using `os.exec` happens at the end of `…
+02.05.2026 00:22:51                                                             
+02.05.2026 00:22:56 We've found the root causes of both issues!…                
+02.05.2026 00:31:56                                                             
+02.05.2026 00:32:01                                                             
+02.05.2026 00:32:20 Based on an analysis of `main.py` and `ble_handler.py`, bot…
+02.05.2026 00:32:26                                                             
+02.05.2026 00:32:29                                                             
+02.05.2026 00:32:32                                                             
+02.05.2026 00:32:35                                                             
+02.05.2026 00:32:39                                                             
+02.05.2026 00:32:44                                                             
+02.05.2026 00:32:48                                                             
+02.05.2026 00:32:51                                                             
+02.05.2026 00:32:58 Here is the implementation of `get_latest_data` and the `re…
+02.05.2026 00:33:03                                                             
+02.05.2026 00:33:08                                                             
+02.05.2026 00:33:14 This error: `[org.bluez.Error.InProgress] Operation already…
+02.05.2026 00:35:51                                                             
+02.05.2026 00:36:05                                                             
+02.05.2026 00:36:10                                                             
+02.05.2026 00:36:30                                                             
+02.05.2026 00:36:41                                                             
+02.05.2026 00:36:45 I have updated `main.py` in your workspace to run as a sing…
+02.05.2026 00:36:49                                                             
+02.05.2026 00:36:56 I noticed exactly what is going on! The `Operation already …
+02.05.2026 00:42:14                                                             
+02.05.2026 00:42:21                                                             
+02.05.2026 00:42:37                                                             
+02.05.2026 00:42:42 I have successfully modified the code in `ble_handler.py` a…
+02.05.2026 00:42:46                                                             
+02.05.2026 00:42:51                                                             
+02.05.2026 00:43:04                                                             
+02.05.2026 00:43:08 I have updated both `ble_handler.py` and `main.py` to ensur…
+02.05.2026 00:43:11                                                             
+02.05.2026 00:43:14                                                             
+02.05.2026 00:43:17                                                             
+02.05.2026 00:43:20                                                             
+02.05.2026 00:43:27 I’ve found the real culprit behind the persistent `[org.blu…
+02.05.2026 00:46:26                                                             
+02.05.2026 00:46:39 I have successfully packaged all the updated files into a `…
+02.05.2026 01:09:43                                                             
+02.05.2026 01:09:57                                                             
+02.05.2026 01:10:01                                                             
+02.05.2026 01:10:06                                                             
+02.05.2026 01:10:14 You are totally correct. It looks like your VS Code workspa…
+02.05.2026 01:11:35 The zip file is located at the root of your workspace folde…
+02.05.2026 01:20:28                                                             
+02.05.2026 01:20:34                                                             
+02.05.2026 01:20:43                                                             
+02.05.2026 01:20:52                                                             
+02.05.2026 01:20:57 The `Characteristic ... was not found!` error when using Bl…
+02.05.2026 01:21:01                                                             
+02.05.2026 01:21:05                                                             
+02.05.2026 01:21:11                                                             
+02.05.2026 01:21:18                                                             
+02.05.2026 01:21:21                                                             
+02.05.2026 01:21:31                                                             
+02.05.2026 01:21:35                                                             
+02.05.2026 01:21:58 That specific error—`Characteristic 0000ff01-... was not fo…
+02.05.2026 01:46:49                                                             
+02.05.2026 01:46:59                                                             
+02.05.2026 01:47:05                                                             
+02.05.2026 01:47:12                                                             
+02.05.2026 01:47:16                                                             
+02.05.2026 01:47:51 Ah, I see what happened. My previous code modification to a…
+02.05.2026 01:53:14                                                             
+02.05.2026 01:53:18                                                             
+02.05.2026 01:53:25 If the `Characteristic ... was not found!` error is still h…
+02.05.2026 01:59:32 The root cause is that BlueZ on Venus OS aggressively cache…
+02.05.2026 01:59:37                                                             
+02.05.2026 01:59:46 The zip has been updated. The key fix is that before every …
+02.05.2026 02:14:12 Good point. The `bluetoothctl remove` I just added is almos…
+02.05.2026 02:14:21                                                             
+02.05.2026 02:14:26                                                             
+02.05.2026 02:14:35 Done. I've reverted to the clean simple version, removing a…
+02.05.2026 02:16:42                                                             
+02.05.2026 02:16:47                                                             
+02.05.2026 02:16:52                                                             
+02.05.2026 02:16:56                                                             
+02.05.2026 02:17:00                                                             
+02.05.2026 02:18:06 No git available. Let me analyze what was working from our …
+02.05.2026 02:18:11                                                             
+02.05.2026 02:18:29 Found it. The `run` script only checks `Powered: yes` — tha…
+02.05.2026 02:18:32                                                             
+02.05.2026 02:18:38 The first replacement actually already applied the retry lo…
+02.05.2026 02:18:44                                                             
+02.05.2026 02:18:49                                                             
+02.05.2026 02:19:00 The file structure is clean. New zip ready. Here's what the…
+02.05.2026 02:31:01                                                             
+02.05.2026 02:31:10                                                             
+02.05.2026 02:31:32                                                             
+02.05.2026 02:32:10                                                             
+02.05.2026 02:32:45                                                             
+02.05.2026 02:32:51                                                             
+02.05.2026 02:32:59 I completely understand. Sometimes the simplest original ap…
+02.05.2026 09:25:48                                                             
+02.05.2026 09:25:52                                                             
+02.05.2026 09:25:56                                                             
+02.05.2026 09:26:01                                                             
+02.05.2026 09:26:05                                                             
+02.05.2026 09:26:09                                                             
+02.05.2026 09:26:12                                                             
+02.05.2026 09:26:16                                                             
+02.05.2026 09:26:22 It looks like the git repository on your PC doesn't have a …
+02.05.2026 09:27:41                                                             
+02.05.2026 09:27:45                                                             
+02.05.2026 09:27:49                                                             
+02.05.2026 09:27:54 I have reverted the files completely. The code is now exact…
+02.05.2026 09:44:24                                                             
+02.05.2026 09:44:28                                                             
+02.05.2026 09:44:32                                                             
+02.05.2026 09:44:37                                                             
+02.05.2026 09:44:41                                                             
+02.05.2026 09:44:44                                                             
+02.05.2026 09:44:48                                                             
+02.05.2026 09:44:51                                                             
+02.05.2026 09:45:15 It looks like there are only two commits in the entire Git …
+02.05.2026 10:14:32                                                             
+02.05.2026 10:14:38                                                             
+02.05.2026 10:14:43                                                             
+02.05.2026 10:14:48                                                             
+02.05.2026 10:14:53                                                             
+02.05.2026 10:15:03                                                             
+02.05.2026 10:15:21                                                             
+02.05.2026 10:15:25                                                             
+02.05.2026 10:15:32 Done! We are completely disconnected from Git and working s…
+02.05.2026 10:16:27                                                             
+02.05.2026 10:16:34                                                             
+02.05.2026 10:16:41 The reason you got `ModuleNotFoundError: No module named 'v…
+02.05.2026 13:02:50                                                             
+02.05.2026 13:02:53                                                             
+02.05.2026 13:03:02                                                             
+02.05.2026 13:03:07                                                             
+02.05.2026 13:03:10                                                             
+02.05.2026 13:03:16 Ah, I know exactly what happened! If you extracted the ZIP …
+02.05.2026 15:08:40                                                             
+02.05.2026 15:08:43                                                             
+02.05.2026 15:08:47                                                             
+02.05.2026 15:08:50                                                             
+02.05.2026 15:08:54 Ah, my apologies! The `install.sh` file had a duplicate cop…
+02.05.2026 15:13:41                                                             
+02.05.2026 15:13:45                                                             
+02.05.2026 15:13:49 The script was cut off at the very end when I removed the d…
+02.05.2026 15:18:19                                                             
+02.05.2026 15:18:24 Ah, the classic Windows vs. Unix line endings trap! When Po…
+02.05.2026 15:22:26                                                             
+02.05.2026 15:22:33                                                             
+02.05.2026 15:22:37                                                             
+02.05.2026 15:22:41                                                             
+02.05.2026 15:22:45 That error happens when standard `ln -s` encounters a desti…
+02.05.2026 15:25:44                                                             
+02.05.2026 15:25:49                                                             
+02.05.2026 15:25:58                                                             
+02.05.2026 15:26:04                                                             
+02.05.2026 15:26:08                                                             
+02.05.2026 15:26:14 Good news! The `[org.bluez.Error.InProgress] Operation alre…
+02.05.2026 15:45:07                                                             
+02.05.2026 15:45:13                                                             
+02.05.2026 15:45:18                                                             
+02.05.2026 15:45:22                                                             
+02.05.2026 15:45:28 The staggered start wasn't enough to prevent the `InProgres…
+02.05.2026 15:55:04                                                             
+02.05.2026 15:55:09                                                             
+02.05.2026 15:55:15                                                             
+02.05.2026 15:55:21                                                             
+02.05.2026 15:55:25                                                             
+02.05.2026 15:55:29                                                             
+02.05.2026 15:55:50                                                             
+02.05.2026 15:56:09                                                             
+02.05.2026 15:56:21                                                             
+02.05.2026 15:56:32                                                             
+02.05.2026 15:56:37                                                             
+02.05.2026 15:56:41                                                             
+02.05.2026 15:56:46                                                             
+02.05.2026 15:56:56                                                             
+02.05.2026 15:57:06                                                             
+02.05.2026 15:57:10                                                             
+02.05.2026 15:57:14                                                             
+02.05.2026 15:57:23 Okay, I have tackled all three of these incredibly frustrat…
+02.05.2026 16:08:24                                                             
+02.05.2026 16:08:31                                                             
+02.05.2026 16:08:37                                                             
+02.05.2026 16:08:42 Ah, I see exactly what's happening. Following the reboot, t…
+02.05.2026 16:16:18                                                             
+02.05.2026 16:16:32                                                             
+02.05.2026 16:16:36                                                             
+02.05.2026 16:16:42                                                             
+02.05.2026 16:16:49                                                             
+02.05.2026 16:17:00                                                             
+02.05.2026 16:17:05                                                             
+02.05.2026 16:17:11                                                             
+02.05.2026 16:17:19                                                             
+02.05.2026 16:17:23                                                             
+02.05.2026 16:17:29                                                             
+
